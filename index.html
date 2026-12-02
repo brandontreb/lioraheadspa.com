@@ -287,6 +287,7 @@
        SERVICES
     ══════════════════════════════════════════════ */
     #services { background: var(--cream); }
+    #promotions { padding-top: 1rem; }
     .section-header { text-align: center; margin-bottom: 4rem; }
     .section-header h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--brown); }
 
@@ -341,6 +342,64 @@
     .addon-list li span:last-child { font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold); }
     .service-card--addons { background:var(--ivory); }
     .service-card--addons:hover { background:var(--cream); }
+
+    /* ═══════════════════════════════════════════════
+       PROMOTIONS
+    ══════════════════════════════════════════════ */
+    .promotions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 3rem;
+    }
+    .promotion-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .promotion-header {
+      background: var(--brown);
+      color: var(--white);
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .promotion-header .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .promotion-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--white);
+      margin: 0.5rem 0 0;
+      line-height: 1.1;
+    }
+    .promotion-content {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .promo-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--brown);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+    .promotion-card--wide { grid-column: span 2; }
+    @media (max-width: 700px) {
+      .promotion-card--wide { grid-column: span 1; }
+    }
 
     /* ═══════════════════════════════════════════════
        ABOUT
@@ -859,6 +918,7 @@
         </a>
         <ul class="nav-links">
           <li><a href="#services">Services</a></li>
+          <li><a href="#promotions">Promotions</a></li>
           <li><a href="#membership">Membership</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -873,6 +933,7 @@
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#promotions" onclick="closeMobile()">Promotions</a>
       <a href="#membership" onclick="closeMobile()">Membership</a>
       <a href="#about" onclick="closeMobile()">About</a>
       <a href="#faq" onclick="closeMobile()">FAQ</a>
@@ -950,6 +1011,40 @@
       </div>
 
       <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">All treatments include a personalized consultation, scalp assessment and complimentary access to our self blow-dry styling space. Pricing subject to change. <a href="#contact" style="color:var(--gold);border-bottom:1px solid rgba(201,169,110,0.4)">Contact us</a> with any questions.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROMOTIONS ═══════════ -->
+  <section id="promotions" class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="label">What You Can Always Count On</div>
+        <div class="gold-line"><svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" stroke="#C9A96E" stroke-width="1" fill="none"/></svg></div>
+        <h2 style="margin-top:1.2rem">At Liora</h2>
+      </div>
+      <div class="promotions-grid fade-in">
+        <div class="promotion-card promotion-card--wide">
+          <div class="promotion-header">
+            <div class="label" style="color:var(--gold-lt);letter-spacing:0.15em;">ALWAYS AVAILABLE</div>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,3.5rem);font-weight:400;font-style:italic;color:var(--white);margin:0.5rem 0 0;line-height:1.1">Two Standing Offers, Every Month</h2>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-lt);font-weight:300;margin-top:0.8rem">No expiration date, no fine print</p>
+          </div>
+          <div class="promotion-content" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr));gap:2.5rem;">
+            <div style="display:flex;flex-direction:column;">
+              <div class="promo-badge">BOGO 50% OFF</div>
+              <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--brown);margin:0 0 0.4rem">Together</p>
+              <p style="font-size:0.95rem;color:var(--brown);line-height:1.7">Second ritual of equal or lesser value is 50% off. The discount applies to the ritual price only, not to enhancements or add-ons. Both guests must book at the same time. Can't be combined with other offers or memberships.</p>
+              <div style="text-align:left;margin-top:auto;padding-top:2rem;"><a href="#" onclick="showBookingModal(event,'promotions')" class="btn-primary" style="display:inline-block">Book Now</a></div>
+            </div>
+            <div style="display:flex;flex-direction:column;">
+              <div class="promo-badge">20% OFF</div>
+              <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--brown);margin:0 0 0.4rem">Midweek Reset</p>
+              <p style="font-size:0.95rem;color:var(--brown);line-height:1.7">20% off the ritual price only, not enhancements or add-ons. Valid on Wednesday and Thursday appointments. Can't be combined with other offers or memberships.</p>
+              <div style="text-align:left;margin-top:auto;padding-top:2rem;"><a href="#" onclick="showBookingModal(event,'promotions')" class="btn-primary" style="display:inline-block">Book Now</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
